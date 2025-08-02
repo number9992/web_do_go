@@ -1,0 +1,259 @@
+
+{% extends 'apps/base.html' %}
+{% load static %}
+
+
+{%block more%}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thạch Anh Sao - Vẻ Đẹp, Ý Nghĩa và Công Dụng | Trang Sức Đá Quý</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .star-animation { animation: twinkle 2s infinite; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        section.gradient-bg.text-white.py-20 {
+              padding-top: 234px;
+                margin-top: -6px;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-6">{{more.category.name}}</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Khám phá vẻ đẹp huyền bí và ý nghĩa sâu sắc của viên đá quý mang trong mình ánh sáng của những vì sao</p>
+            <div class="flex justify-center space-x-4">
+                <span class="star-animation text-3xl">⭐</span>
+                <span class="star-animation text-3xl" style="animation-delay: 0.5s;">✨</span>
+                <span class="star-animation text-3xl" style="animation-delay: 1s;">💫</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Introduction -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">{{more.category.name}}Là Gì?</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        {{more.describe_more}}
+                    </p>
+          
+                    <div class="flex space-x-4">
+                        <div class="bg-purple-100 px-4 py-2 rounded-full">
+                            <span class="text-purple-700 font-medium">Độ cứng: {{more.hardness}}/10</span>
+                        </div>
+                        <div class="bg-blue-100 px-4 py-2 rounded-full">
+                            <span class="text-blue-700 font-medium">Nguồn gốc: Tự nhiên</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="w-full h-80 bg-gradient-to-br from-purple-200 to-blue-200 rounded-2xl flex items-center justify-center">
+                        <img src="{{more.ImageURL}}">
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beauty Section -->
+        <section class="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Vẻ Đẹp Huyền Bí</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+
+                {% for img in imgs %}
+                  <div class="card bg-white rounded-xl p-6 shadow-lg transition-shadow hover:shadow-xl">
+                    <img
+                      src="{{ img.image.url }}"
+                      alt="Thumbnail"
+                      class="w-full h-auto mb-2 me-2 cursor-pointer"
+                      onclick="changeImage(event, '{{ img.image.url }}')"
+                    >
+                  </div>
+                {% endfor %}
+
+                 {%for item in beauties%}
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-4xl mb-4 text-center">  </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">{{item.beauty_name}}</h3>
+                    <p class="text-gray-600">{{item.beauty_describe}}</p>
+                </div>
+                 {%endfor%}
+            </div>
+        </section>
+
+        <!-- Meaning Section -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Ý Nghĩa Tâm Linh</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-semibold text-purple-700 mb-4">🌟 Biểu Tượng Của Hy Vọng</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Thạch anh sao được xem như ngôi sao dẫn đường, mang đến hy vọng và ánh sáng trong những lúc khó khăn. Viên đá này giúp chủ nhân tìm thấy phương hướng đúng đắn trong cuộc sống.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4">🧘 Cân Bằng Năng Lượng</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Được cho là có khả năng cân bằng các chakra, đặc biệt là chakra thứ 7 (đỉnh đầu), giúp kết nối với năng lượng vũ trụ và nâng cao trực giác.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-green-700 mb-4">💚 Bảo Vệ Tâm Hồn</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Thạch anh sao được tin là có khả năng bảo vệ chủ nhân khỏi năng lượng tiêu cực, tà khí và mang đến sự bình an, thanh tịnh cho tâm hồn.
+                    </p>
+
+                    <h3 class="text-2xl font-semibold text-red-700 mb-4">❤️ Tình Yêu Và Hạnh Phúc</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Viên đá này cũng được cho là có thể thu hút tình yêu đích thực, củng cố mối quan hệ và mang đến hạnh phúc trong gia đình.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Uses Section -->
+        <section class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Công Dụng Và Ứng Dụng</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-5xl mb-4">💍</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Trang Sức</h3>
+                    <p class="text-gray-600 text-sm">Nhẫn, dây chuyền, bông tai với vẻ đẹp sang trọng</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-5xl mb-4">🧘‍♀️</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Thiền Định</h3>
+                    <p class="text-gray-600 text-sm">Hỗ trợ thiền định và nâng cao tâm linh</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-5xl mb-4">🏠</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Phong Thủy</h3>
+                    <p class="text-gray-600 text-sm">Trang trí nhà cửa, cải thiện năng lượng</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-5xl mb-4">🎁</div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Quà Tặng</h3>
+                    <p class="text-gray-600 text-sm">Món quà ý nghĩa cho người thân yêu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Care Instructions -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Cách Bảo Quản {{more.category.name}}</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold text-green-600 mb-4">✅ Nên Làm</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-gray-600">Vệ sinh bằng nước ấm và xà phòng nhẹ</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-gray-600">Bảo quản trong hộp riêng biệt</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-gray-600">Sạc năng lượng dưới ánh trăng</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-500 mt-1">•</span>
+                            <span class="text-gray-600">Kiểm tra định kỳ để phát hiện vết nứt</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-red-600 mb-4">❌ Không Nên</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span class="text-gray-600">Tiếp xúc với hóa chất mạnh</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span class="text-gray-600">Va đập mạnh hoặc rơi xuống</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span class="text-gray-600">Để dưới ánh nắng trực tiếp lâu</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span class="text-gray-600">Bảo quản cùng đá cứng hơn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="gradient-bg rounded-2xl p-8 text-white text-center">
+            <h2 class="text-3xl font-bold mb-4">Khám Phá Bộ Sưu Tập {{more.category.name}}</h2>
+            <p class="text-xl mb-8 opacity-90">Tìm hiểu thêm về các sản phẩm {{more.category.name}} chất lượng cao</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{%url 'viewMore' %}?category={{ more.category.name }}"> <button class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                    Xem Sản Phẩm
+                </button></a>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-colors">
+                    Liên Hệ Tư Vấn
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.shadow-lg').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+
+    </script>
+</body>
+</html>
+
+{% endblock%}

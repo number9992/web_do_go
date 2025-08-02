@@ -1,0 +1,47 @@
+
+{% extends 'apps/base.html' %}
+{% load static %}
+    {%block more_view%}
+
+        <div id="product-area">
+    <div>
+      <h2 class="content_search" > các sản phẩm  {{active_category}} : </h2>
+      <br>
+    </div>
+
+          <section id="product-section" class="product-grid">
+            {% for item in products %}
+
+
+              <div class="product-card jade">
+                <div class="discount-badge">-{{ item.sale_price}}  vnd</div>
+                <a href="{% url 'product_detail' %}?product_id={{item.id}}">
+                <img src="{{ item.ImageURL }}" alt="{{ item.name }}" />
+                </a>
+
+                <div class="info">
+                  <h3>{{ item.name }}</h3>
+                  <p>{{ item.decribe }}</p>
+
+                  <div class="actions">
+                    <button  data-product ={{item.id}} data-action ="add" class="add-btn btn btn-outline-secondary btn-sm update-cart ">Thêm vào giỏ</button>
+                    <span class="price">{{ item.price|floatformat:2 }}₫</span>
+                  </div>
+                </div>
+              </div>
+
+            {% endfor %}
+          </section>
+
+
+
+
+
+
+        </div>
+
+
+
+
+    {%endblock%}
+

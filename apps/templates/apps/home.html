@@ -1,0 +1,62 @@
+{% extends 'apps/base.html' %}
+{% load static %}
+
+{% block slider %}
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active" data-bs-interval="10000">
+      <img src="{% static 'apps/images/z6804338588527_d41ac507a2ef83e5e968170dae831071.jpg'%}" class="d-block w-100" alt="iphone 15">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>ngọc hoàng long </h5>
+        <p>dùng là mê, k phải chê</p>
+      </div>
+    </div>
+    <div class="carousel-item" data-bs-interval="2000">
+      <img src="{% static 'apps/images/ta toc.jpeg'%}" class="d-block w-100" alt="samsung" height="400">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>thạch anh </h5>
+        <p> phong thủy tốt</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'apps/images/z6867055935355_665db918cf2c44ea6b678579a4fb0419.jpg'%}" class="d-block w-100" alt="iphone 16" height="400">
+      <div class="carousel-caption d-none d-md-block">
+        <h5> ngọc hoàng long </h5>
+        <p>đẹp thu hút</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!--tap block ìnormation -->
+<div class="contact-fixed">
+  <a href="sms:0123456789" class="icon sms" title="Nhắn tin"><img class="img_contact" src="{% static 'apps/images/pngtree-phone-icon-vector-telephone-call-png-image_5487049.png'%}" alt="Tiêu đề ảnh"></a>
+  <a href="https://www.facebook.com/messages/t/6723018697720946/" class="icon zalo" title="mess"><img class="img_contact"src="{% static 'apps/images/logo-messenger-inkythuatso-2-01-30-15-47-51.jpg'%}" alt="Tiêu đề ảnh"></a>
+  <a href="https://www.facebook.com/luu.quoc.khai.554017/" class="icon facebook" title="Facebook"><img class="img_contact" src="{% static 'apps/images/OIP.jpeg'%}" alt="Tiêu đề ảnh"></a>
+</div>
+{% endblock %}
+
+
+
+<!--LIST DANH SÁCH SẢN PHẨM -->
+{%block foods%}
+  <div class="store-container">
+  <header class="store-header">
+    <h1>KHẢI ĐÁ </h1>
+    <p>CHUYÊN ĐỒ PHONG THỦY </p>
+  </header>
+
+
+
+</div>
+<!-- category andv list products -->
+<div id="main-products">
+  {% include 'apps/list_products.html' %}
+</div>
+
+  {% block product%}
+  {%endblock %}
+
+
+
+
+{% endblock %}

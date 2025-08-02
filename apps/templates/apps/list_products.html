@@ -1,0 +1,109 @@
+
+<div id="product-area">
+  <nav class="category-tabs">
+    <a href="?category=all">
+      <button class="tab {% if active_category == 'all' %}active{% endif %}">All</button>
+    </a>
+    {% for item in categories %}
+      <a href="?category={{ item.name }}">
+        <button class="tab {% if active_category == item.name %}active{% endif %}">{{ item.name }}</button>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <section id="product-section" class="product-grid">
+    {% for item in page_obj %}
+
+
+      <div class="product-card jade">
+        <div class="discount-badge">-{{ item.sale_price}}  vnd</div>
+        <a href="{% url 'product_detail' %}?product_id={{item.id}}">
+        <img src="{{ item.ImageURL }}" alt="{{ item.name }}" />
+        </a>
+
+        <div class="info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.decribe }}</p>
+
+          <div class="actions">
+            <button  data-product ={{item.id}} data-action ="add" class="add-btn btn btn-outline-secondary btn-sm update-cart ">Thêm vào giỏ</button>
+            <span class="price">{{ item.price|floatformat:2 }}₫</span>
+          </div>
+        </div>
+      </div>
+
+    {% endfor %}
+  </section>
+
+  <div id="pagination-section" class="pagination">
+    <ul class="page-list">
+      {% if page_obj.has_previous %}
+        <li><a href="?category={{ active_category }}&page={{ page_obj.previous_page_number }}">« Trước</a></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+          <li class="active"><span>{{ num }}</span></li>
+        {% else %}
+          <li><a href="?category={{ active_category }}&page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <li><a href="?category={{ active_category }}&page={{ page_obj.next_page_number }}">Tiếp »</a></li>
+      {% endif %}
+    </ul>
+  </div>
+
+
+
+
+</div>
+
+
+
+  <div>
+    <p class=" topic_p"> sản phẩm ưa thích</p>
+     <section id="product-section" class="product-grid">
+
+{% for item in hot_products %}
+
+      <div class="product-card jade">
+        <div class="discount-badge">-{{ item.sale_price}}  vnd</div>
+        <a href="{% url 'product_detail' %}?product_id={{item.id}}">
+        <img src="{{ item.ImageURL }}" alt="{{ item.name }}" />
+        </a>
+
+        <div class="info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.decribe }}</p>
+
+          <div class="actions">
+            <button  data-product ={{item.id}} data-action ="add" class="add-btn btn btn-outline-secondary btn-sm update-cart ">Thêm vào giỏ</button>
+            <span class="price">{{ item.price|floatformat:2 }}₫</span>
+          </div>
+        </div>
+      </div>
+{%endfor%}
+
+  </section>
+  </div>
+
+
+  <div>
+<p class="topic_p">Tin tức về phong thủy</p>
+
+<div class="blog-grid">
+  {% for item in more %}
+  <a class="new_information" href="{%url 'more' %}?more_id={{item.id}}">
+    <div class="blog-card">
+      <img src="{{ item.ImageURL }}" alt="{{ item.category.name }}">
+      <h2>{{ item.category.name }}</h2>
+      <p>{{ item.describe_more }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+
+  </div>

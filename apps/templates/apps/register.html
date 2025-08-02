@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Tài Khoản</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .form-input:focus { transform: translateY(-1px); }
+        .submit-btn:hover { transform: translateY(-2px); }
+
+
+        /* Reset và font */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f1f5f9;
+  padding: 20px;
+  color: #333;
+}
+
+/* Container của form */
+form {
+  background-color: #ffffff;
+  padding: 30px;
+  max-width: 500px;
+  margin: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+/* Label */
+label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Input, select, textarea */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="checkbox"] {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  transition: border 0.3s;
+}
+
+input:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+
+/* Nút submit */
+.submit-btn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+}
+
+/* Checkbox và label */
+input[type="checkbox"] {
+  width: auto;
+  margin-top: 2px;
+}
+
+label[for="terms"] {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 0.95rem;
+}
+
+/* Link trong label */
+a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #1d4ed8;
+}
+
+/* Hiển thị lỗi */
+.text-red-600 {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-white text-2xl font-bold">👤</span>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Đăng Ký</h1>
+            <p class="text-gray-600">Tạo tài khoản mới để bắt đầu</p>
+        </div>
+
+        <!-- Registration Form -->
+            {% if form.errors %}
+              <div class="text-red-600 text-sm mb-4">
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <p><strong>{{ field.label }}:</strong> {{ error }}</p>
+                  {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+        <form action="" method="post">
+            <!-- Full Name -->
+            {% csrf_token %}
+            <div>
+                <label for="first_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                    họ
+                </label>
+                    {{form.first_name}}
+            </div>
+            <div>
+                <label for="last_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                    tên
+                </label>
+                  {{form.last_name}}
+            </div>
+
+
+            <!-- Email -->
+
+
+            <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Email *
+                </label>
+                {{form.username}}
+
+            </div>
+
+            <div>
+                <label for="username" class="block text-sm font-semibold text-gray-700 mb-2">
+                    username:
+                </label>
+                  {{form.username}}
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Mật khẩu *
+                </label>
+                <div class="relative">
+                    {{form.password1}}
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('password')"
+                        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                    >
+
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+                <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-2">
+                    Xác nhận mật khẩu *
+                </label>
+                <div class="relative">
+                    {{form.password2}}
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('confirmPassword')"
+                        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                    >
+
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- Terms and Conditions -->
+            <div class="flex items-start">
+                <input
+                    type="checkbox"
+                    id="terms"
+                    name="terms"
+                    required
+                    class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 mt-1"
+                >
+                <label for="terms" class="ml-3 text-sm text-gray-700">
+                    Tôi đồng ý với
+                    <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Điều khoản sử dụng</a>
+                    và
+                    <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Chính sách bảo mật</a>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                class="submit-btn w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
+            >
+                Đăng Ký
+            </button>
+        </form>
+
+        <!-- Login Link -->
+        <div class="text-center mt-6 pt-6 border-t border-gray-200">
+            <p class="text-gray-600">
+                Đã có tài khoản?
+                <a href="{%url 'login'%}" class="text-blue-600 hover:text-blue-800 font-semibold">Đăng nhập ngay</a>
+            </p>
+        </div>
+
+        <!-- Success Message (Hidden by default) -->
+        <div id="successMessage" class="hidden mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <div class="flex items-center">
+                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                    <span class="text-white text-sm font-bold">✓</span>
+                </div>
+                <p class="text-green-700 font-medium">Đăng ký thành công! Chào mừng bạn đến với chúng tôi.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const toggle = document.getElementById(fieldId + 'Toggle');
+
+            if (field.type === 'password') {
+                field.type = 'text';
+                toggle.textContent = '🙈';
+            } else {
+                field.type = 'password';
+                toggle.textContent = '👁️';
+            }
+        }
+
+        // Form validation and submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert('Mật khẩu xác nhận không khớp!');
+                return;
+            }
+
+            // Check if terms are accepted
+            if (!formData.get('terms')) {
+                alert('Vui lòng đồng ý với điều khoản sử dụng!');
+                return;
+            }
+
+            // Simulate successful registration
+            this.style.display = 'none';
+            document.getElementById('successMessage').classList.remove('hidden');
+
+            // Show user info
+            setTimeout(() => {
+                const userName = formData.get('fullName');
+                const userEmail = formData.get('email');
+                alert(`Chào mừng ${userName}!\nEmail: ${userEmail}\n\nTài khoản của bạn đã được tạo thành công.`);
+            }, 1000);
+        });
+
+        // Real-time password confirmation validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+
+            if (confirmPassword && password !== confirmPassword) {
+                this.style.borderColor = '#ef4444';
+                this.style.backgroundColor = '#fef2f2';
+            } else {
+                this.style.borderColor = '#d1d5db';
+                this.style.backgroundColor = '#ffffff';
+            }
+        });
+
+        // Format phone number input
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 4) {
+                    value = value;
+                } else if (value.length <= 7) {
+                    value = value.slice(0, 4) + ' ' + value.slice(4);
+                } else {
+                    value = value.slice(0, 4) + ' ' + value.slice(4, 7) + ' ' + value.slice(7, 10);
+                }
+            }
+            e.target.value = value;
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'967b2bb6d5af0505',t:'MTc1Mzk0NDcyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

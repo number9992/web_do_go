@@ -1,0 +1,40 @@
+
+{% extends 'apps/base.html' %}
+{% load static %}
+
+
+{% block seached%}
+  <div>
+      <h2 class="content_search" style="visibility :{{status_search_on}}">tìm kiếm : {{searched}}</h2>
+      <h2 class="content_search" style="visibility :{{status_search_off}}">k tìm thấy sản phẩm tương tự </h2>
+      <br>
+
+<p  style="border-bottom: 1px dashed #000; visibility :{{status_search_off}}">
+
+</p>
+       <h3 class="content" style="visibility :{{status_search_off}}">các sản phẩm khác : </h3>
+      <section id="product-section" class="product-grid">
+
+{% for item in keys %}
+
+      <div class="product-card jade">
+        <div class="discount-badge">-{{ item.sale_price}}  vnd</div>
+        <a href="{% url 'product_detail' %}?product_id={{item.id}}">
+        <img src="{{ item.ImageURL }}" alt="{{ item.name }}" />
+        </a>
+
+        <div class="info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.decribe }}</p>
+
+          <div class="actions">
+            <button  data-product ={{item.id}} data-action ="add" class="add-btn btn btn-outline-secondary btn-sm update-cart ">Thêm vào giỏ</button>
+            <span class="price">{{ item.price|floatformat:2 }}₫</span>
+          </div>
+        </div>
+      </div>
+{%endfor%}
+
+  </section>
+  </div>
+{% endblock%}

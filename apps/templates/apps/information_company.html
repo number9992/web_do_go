@@ -1,0 +1,169 @@
+{%load static%}
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu Doanh nghiệp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 25px 0 10px 0;
+            color: #444;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 3px solid #666;
+            margin-top: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .simple-button {
+            background-color: #666;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .simple-button:hover {
+            background-color: #555;
+        }
+        img.d-block.w-100 {
+        width: 32%;
+
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo đơn giản -->
+        <div style="text-align: center; margin-bottom: 20px;">
+             <img src="{% static 'apps/images/ta toc.jpeg'%}" class="d-block w-100" alt="iphone 15">
+
+        <h1>CÔNG TY KHẢI phong thủy </h1>
+
+        <div class="info-section">
+            <h2>📋 Giới thiệu chung</h2>
+            <p>Công ty khải phong thủy được thành lập năm 2020, chuyên cung cấp các các loại đá quý gỗ quý phong thủy đẹp cho cả nước</p>
+
+            <!-- Hình minh họa văn phòng đơn giản -->
+            <div style="text-align: center; margin: 20px 0;">
+                            <img src="{% static 'apps/images/ban-tra-go-trac-dep.jpg'%}" class="d-block w-100" alt="iphone 15">
+
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>⚙️ Lĩnh vực hoạt động</h2>
+            <ul>
+                <li>nhận gia công các sản phẩm đá quý</li>
+                <li>Cung cấp sản phẩm</li>
+                <li>Dịch vụ hỗ trợ khách hàng</li>
+                <li>chuyên nhận xỉ lẻ đá vun thạch anh các loại </li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h2>🎯 Tầm nhìn và sứ mệnh</h2>
+            <p><strong>Tầm nhìn:</strong> Trở thành công ty hàng đầu trong lĩnh vực hoạt động, được khách hàng tin tưởng và lựa chọn.</p>
+            <p><strong>Sứ mệnh:</strong> Cung cấp sản phẩm và dịch vụ chất lượng cao, đáp ứng nhu cầu của khách hàng một cách hiệu quả nhất.</p>
+        </div>
+
+        <div class="info-section">
+            <h2>👥 Đội ngũ nhân sự</h2>
+            <p>Công ty hiện có 25 nhân viên làm việc tại trụ sở chính và các chi nhánh. Tất cả đều được đào tạo chuyên nghiệp và có kinh nghiệm trong lĩnh vực.</p>
+
+            <!-- Biểu đồ nhân sự đơn giản -->
+            <div style="text-align: center; margin: 15px 0;">
+                <svg width="150" height="60" viewBox="0 0 150 60">
+                    <text x="75" y="15" text-anchor="middle" font-size="12" fill="#666">Cơ cấu nhân sự</text>
+                    <!-- Người 1 -->
+                    <circle cx="30" cy="35" r="8" fill="#888"/>
+                    <rect x="26" y="43" width="8" height="12" fill="#999"/>
+                    <!-- Người 2 -->
+                    <circle cx="50" cy="35" r="8" fill="#888"/>
+                    <rect x="46" y="43" width="8" height="12" fill="#999"/>
+                    <!-- Người 3 -->
+                    <circle cx="70" cy="35" r="8" fill="#888"/>
+                    <rect x="66" y="43" width="8" height="12" fill="#999"/>
+                    <!-- Dấu ... -->
+                    <text x="90" y="40" font-size="16" fill="#666">...</text>
+                    <!-- Người cuối -->
+                    <circle cx="120" cy="35" r="8" fill="#888"/>
+                    <rect x="116" y="43" width="8" height="12" fill="#999"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <h2>📞 Thông tin liên hệ</h2>
+            <p><strong>Địa chỉ:</strong> miêu nha tây mỗ nam từ liêm hà nội</p>
+            <p><strong>Điện thoại:</strong> 0587777877</p>
+            <p><strong>Email:</strong> luuquockhai7@gmail.com</p>
+            <p><strong>Website:</strong> thêm sau</p>
+            <p><strong>Giờ làm việc:</strong> Thứ 2 - Thứ 6: 8:00 - 17:00</p>
+        </div>
+
+            <a href="https://www.facebook.com/luu.quoc.khai.554017"><button >Liên hệ ngay</button></a>
+    </div>
+
+</body>
+</html>
